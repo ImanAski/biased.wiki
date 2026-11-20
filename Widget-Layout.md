@@ -26,6 +26,7 @@ target = "ditherAmp"
 unit = "V"
 range = { min = 0, max = 10, step = 0.01 }
 presets = [0, 0.5, 1, 5]
+sendOnChange = true
 ```
 
 Keys are **camelCase** (`biasVoltage`, `ditherAmp`, `inputPower`) and enum values are **snake_case** (`sparkline`, `segmented`). Unknown keys are rejected. Monitor and control ids share one namespace and each target may be controlled only once.
@@ -85,6 +86,7 @@ Keys are **camelCase** (`biasVoltage`, `ditherAmp`, `inputPower`) and enum value
 | `options` | `[]` | `select` only; at least one option |
 | `range` | none | Required for `range`, `stepper`, `knob`: `{ min, max, step }` |
 | `presets` | `[]` | Optional quick-set buttons, at most 8 |
+| `sendOnChange` | `false` | Send the command snapshot whenever this control changes |
 
 | `target` | Type | Suitable kinds |
 | --- | --- | --- |
@@ -107,7 +109,7 @@ Keys are **camelCase** (`biasVoltage`, `ditherAmp`, `inputPower`) and enum value
 
 `biasPoint` options are restricted to `QUAD+`, `QUAD-`, `MAX`, `NULL`; `mode` options must be integer strings from 0 to 255. Numeric ranges need finite `min < max` and `step > 0`; presets must lie inside the range.
 
-Controls update the in-memory command snapshot only. Click **Send command** to transmit it as a write frame; see [[Wire Protocol]].
+Controls update the in-memory command snapshot only. Click **Send command** to transmit it as a write frame; see [[Wire Protocol]]. With `sendOnChange = true`, a control sends the **full** snapshot automatically whenever its value changes — the pending edits are flushed first, rapid slider/knob edits are coalesced into one frame, and no-op changes send nothing. Default `false`.
 
 ## Validation and troubleshooting
 

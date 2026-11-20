@@ -1,6 +1,6 @@
 # Bias Controller
 
-**Version 0.6.1** · [Repository](https://github.com/ImanAski/biased) · [Download installers](https://github.com/ImanAski/biased/releases)
+**Version 0.6.2** · [Repository](https://github.com/ImanAski/biased) · [Download installers](https://github.com/ImanAski/biased/releases)
 
 Bias Controller is a desktop master application for the MCU-04 bias stage, built with **Tauri 2, Vue 3, TypeScript and Rust**. It owns the serial clock, starts every transaction with the MCU, renders live telemetry on configurable monitor cards, and exposes controls that are written on demand.
 
