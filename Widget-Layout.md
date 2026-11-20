@@ -40,6 +40,7 @@ Keys are **camelCase** (`biasVoltage`, `ditherAmp`, `inputPower`) and enum value
 | `variant` | `bar` | `bar`, `gauge`, `sparkline`, `led`, `tile`, `meter` |
 | `unit` | `""` | Display suffix |
 | `digits` | `1` | Decimal places, 0–8 |
+| `scale` | `1.0` | Display multiplier for inbound telemetry; finite and non-zero |
 | `description` | `""` | Caption under the value |
 | `history` | `60` | Samples kept by `sparkline`, 8–600 |
 | `segments` | `20` | Cells drawn by `meter`, 5–40 |
@@ -66,6 +67,8 @@ Keys are **camelCase** (`biasVoltage`, `ditherAmp`, `inputPower`) and enum value
 | `led` | ON/OFF lamp; ON when the value is ≥ 0.5 |
 | `tile` | Compact numeric readout |
 | `meter` | Segmented level meter with `segments` cells |
+
+`scale` multiplies the inbound telemetry value before anything else, so `digits`, `range` and `threshold` are interpreted in the scaled display units. For example, a source already in volts with `scale = 1000` displays millivolts; use `range = { min = 0, max = 5000 }` to match. Scaling is presentation only — wire decoding, packet templates and other widgets reading the same source are unchanged. Keep `scale = 1.0` for an `led` monitor unless you intend to move its 0.5 ON/OFF threshold.
 
 `range` supplies the scale for `bar`, `gauge` and `meter`, and a fixed Y axis for `sparkline`. Thresholds are strict: below `low` is `LOW`, above `high` is `HIGH`, exactly on a limit is nominal. Alerts turn the card amber; they never change transmitted data.
 
@@ -115,6 +118,7 @@ Every problem is reported and the layout is applied only when the list is empty:
 - kind/target combinations must match the tables above;
 - unknown keys at any level are rejected;
 - `digits` 0–8, `history` 8–600, `segments` 5–40.
+- `scale` must be a finite, non-zero number (default `1.0`).
 
 Common issues:
 

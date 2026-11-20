@@ -2,6 +2,10 @@
 
 Installers for every release are attached on the [GitHub releases page](https://github.com/ImanAski/biased/releases).
 
+## v0.6.1
+
+- Added a per-monitor `scale` field in `widgets.toml`: a finite, non-zero multiplier applied to inbound telemetry for display (default `1.0`). It affects only that widget's value, digits, range and threshold; wire decoding, packet templates and other widgets reading the same source are unchanged.
+
 ## v0.6.0
 
 - Switched the default `rs` driver to master-driven binary transactions: a 2-byte status read (`77 23`) on every tick, `71`-header write frames for **Send command** and **Calibrate**, a `71 23` write ACK, and `77 … 23` telemetry data frames.
